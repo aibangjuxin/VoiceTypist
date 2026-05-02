@@ -1,0 +1,388 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		138E684A2AAC49DBBF503213 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889D61DCBEC6C753E2C8B1F7 /* HotkeyManager.swift */; };
+		3F6277841851A2243C12961B /* SpeechAnalyzerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76CECC24D92E1AFB7A0EAC33 /* SpeechAnalyzerManager.swift */; };
+		65736392CACBE72A6FA91F57 /* HotKey in Frameworks */ = {isa = PBXBuildFile; productRef = 3B6F6B27A0F7C136A68DECBB /* HotKey */; };
+		D951B7C6E963C76A5701D6C0 /* TextInserter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68670B7157ADB3066EEAE0BC /* TextInserter.swift */; };
+		EE01CE46F8FA22B04BA64A6F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60687C5439C933151BADC70 /* AppDelegate.swift */; };
+		F5E10E40A805616649407316 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBACC97F5B3037142907E12B /* main.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		31B5A47D2DEAB7A71CFAA381 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		36C4878B339F076BA7798FCF /* VoiceTypist.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceTypist.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		68670B7157ADB3066EEAE0BC /* TextInserter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInserter.swift; sourceTree = "<group>"; };
+		76CECC24D92E1AFB7A0EAC33 /* SpeechAnalyzerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechAnalyzerManager.swift; sourceTree = "<group>"; };
+		889D61DCBEC6C753E2C8B1F7 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
+		BBACC97F5B3037142907E12B /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		D60687C5439C933151BADC70 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		DF9320201C0CBFEE4801C9D3 /* VoiceTypist.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceTypist.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FED27B66ABA6AA4422C07302 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65736392CACBE72A6FA91F57 /* HotKey in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		087FAD7951F578E55425F6D4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				31B5A47D2DEAB7A71CFAA381 /* Info.plist */,
+				DF9320201C0CBFEE4801C9D3 /* VoiceTypist.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4710ADA7FACBB52DC4E1569F /* Speech */ = {
+			isa = PBXGroup;
+			children = (
+				76CECC24D92E1AFB7A0EAC33 /* SpeechAnalyzerManager.swift */,
+			);
+			path = Speech;
+			sourceTree = "<group>";
+		};
+		5A2E17818606356663F12BDC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				36C4878B339F076BA7798FCF /* VoiceTypist.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5CD5718D5AC54632E545A3CA = {
+			isa = PBXGroup;
+			children = (
+				087FAD7951F578E55425F6D4 /* Resources */,
+				A7DCB8731F648CC989E8A521 /* Sources */,
+				5A2E17818606356663F12BDC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A7DCB8731F648CC989E8A521 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				C9FCF3930D3B3D80EC831297 /* App */,
+				D81AD7FBB64A7AD1D059D92D /* Hotkey */,
+				4710ADA7FACBB52DC4E1569F /* Speech */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		C9FCF3930D3B3D80EC831297 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D60687C5439C933151BADC70 /* AppDelegate.swift */,
+				BBACC97F5B3037142907E12B /* main.swift */,
+				68670B7157ADB3066EEAE0BC /* TextInserter.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D81AD7FBB64A7AD1D059D92D /* Hotkey */ = {
+			isa = PBXGroup;
+			children = (
+				889D61DCBEC6C753E2C8B1F7 /* HotkeyManager.swift */,
+			);
+			path = Hotkey;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A9CB1A339148AC35F758E0A4 /* VoiceTypist */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BC333D56E910915AA0903AC /* Build configuration list for PBXNativeTarget "VoiceTypist" */;
+			buildPhases = (
+				6A219CB1E30BF294D4AC1532 /* Sources */,
+				FED27B66ABA6AA4422C07302 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VoiceTypist;
+			packageProductDependencies = (
+				3B6F6B27A0F7C136A68DECBB /* HotKey */,
+			);
+			productName = VoiceTypist;
+			productReference = 36C4878B339F076BA7798FCF /* VoiceTypist.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C2773F4D18297DDCB007D48 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A9CB1A339148AC35F758E0A4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 6A0B9260D9B35DF3B6247C5D /* Build configuration list for PBXProject "VoiceTypist" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5CD5718D5AC54632E545A3CA;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				388D46CC08A57E97CDAE2AD8 /* XCRemoteSwiftPackageReference "HotKey" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5A2E17818606356663F12BDC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A9CB1A339148AC35F758E0A4 /* VoiceTypist */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6A219CB1E30BF294D4AC1532 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE01CE46F8FA22B04BA64A6F /* AppDelegate.swift in Sources */,
+				138E684A2AAC49DBBF503213 /* HotkeyManager.swift in Sources */,
+				3F6277841851A2243C12961B /* SpeechAnalyzerManager.swift in Sources */,
+				D951B7C6E963C76A5701D6C0 /* TextInserter.swift in Sources */,
+				F5E10E40A805616649407316 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5B12A3B1E4B2120630240510 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		724404392C2B3C02AC93D5FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8122F47E3180560158C5CDA3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/VoiceTypist.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				LSUIElement = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lex.VoiceTypist;
+				PRODUCT_NAME = VoiceTypist;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		D839863D5C35EC63CB8E88CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/VoiceTypist.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				LSUIElement = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lex.VoiceTypist;
+				PRODUCT_NAME = VoiceTypist;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BC333D56E910915AA0903AC /* Build configuration list for PBXNativeTarget "VoiceTypist" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D839863D5C35EC63CB8E88CC /* Debug */,
+				8122F47E3180560158C5CDA3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6A0B9260D9B35DF3B6247C5D /* Build configuration list for PBXProject "VoiceTypist" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B12A3B1E4B2120630240510 /* Debug */,
+				724404392C2B3C02AC93D5FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		388D46CC08A57E97CDAE2AD8 /* XCRemoteSwiftPackageReference "HotKey" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/soffes/HotKey";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3B6F6B27A0F7C136A68DECBB /* HotKey */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 388D46CC08A57E97CDAE2AD8 /* XCRemoteSwiftPackageReference "HotKey" */;
+			productName = HotKey;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4C2773F4D18297DDCB007D48 /* Project object */;
+}

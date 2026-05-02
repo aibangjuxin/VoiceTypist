@@ -1,0 +1,40 @@
+{
+  "": {
+    "swift-dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/primary.swiftdeps"
+  },
+  "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/AppDelegate.swift": {
+    "dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.d",
+    "object": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swift.o",
+    "swiftmodule": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate~partial.swiftmodule",
+    "swift-dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swiftdeps",
+    "diagnostics": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.dia"
+  },
+  "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/HotkeyManager.swift": {
+    "dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.d",
+    "object": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swift.o",
+    "swiftmodule": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swiftdeps",
+    "diagnostics": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.dia"
+  },
+  "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/SpeechRecognitionManager.swift": {
+    "dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.d",
+    "object": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swift.o",
+    "swiftmodule": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swiftdeps",
+    "diagnostics": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.dia"
+  },
+  "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/TextInserter.swift": {
+    "dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.d",
+    "object": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swift.o",
+    "swiftmodule": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter~partial.swiftmodule",
+    "swift-dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swiftdeps",
+    "diagnostics": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.dia"
+  },
+  "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/main.swift": {
+    "dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.d",
+    "object": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swift.o",
+    "swiftmodule": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swiftdeps",
+    "diagnostics": "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.dia"
+  }
+}

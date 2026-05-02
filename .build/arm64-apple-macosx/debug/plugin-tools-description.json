@@ -1,0 +1,594 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.App-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/sources",
+      "importPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/AppDelegate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/HotkeyManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/SpeechRecognitionManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/TextInserter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules/HotKey.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "App",
+      "moduleOutputPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules/App.swiftmodule",
+      "objects" : [
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx26.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "App_main",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "voicetypist"
+      ],
+      "outputFileMapPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules/App.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/AppDelegate.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/HotkeyManager.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/SpeechRecognitionManager.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/TextInserter.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/main.swift"
+      ],
+      "tempsPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.HotKey-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/sources",
+      "importPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKey.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKeysController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/Key.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo+System.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/NSEventModifierFlags+HotKey.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "HotKey",
+      "moduleOutputPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules/HotKey.swiftmodule",
+      "objects" : [
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKey.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKeysController.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/Key.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo+System.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo.swift.o",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/NSEventModifierFlags+HotKey.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/include/HotKey-Swift.h",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-suppress-warnings"
+      ],
+      "outputFileMapPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKey.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKeysController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/Key.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo+System.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/NSEventModifierFlags+HotKey.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules/HotKey.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKey.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKeysController.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/Key.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo+System.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo.swift",
+        "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/NSEventModifierFlags+HotKey.swift"
+      ],
+      "tempsPath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "App" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "App",
+      "-package-name",
+      "voicetypist",
+      "-c",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/AppDelegate.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/HotkeyManager.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/SpeechRecognitionManager.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/TextInserter.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/main.swift",
+      "-I",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx26.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "App_main",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "voicetypist",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "HotKey" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "HotKey",
+      "-c",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKey.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKeysController.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/Key.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo+System.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo.swift",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/NSEventModifierFlags+HotKey.swift",
+      "-I",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/include/HotKey-Swift.h",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-suppress-warnings",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "App" : [
+      "HotKey"
+    ],
+    "HotKey" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/AppDelegate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/HotkeyManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/SpeechRecognitionManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/TextInserter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/Sources/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/sources"
+    },
+    "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKey.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/HotKeysController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/Key.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo+System.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/KeyCombo.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/checkouts/HotKey/Sources/HotKey/NSEventModifierFlags+HotKey.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/sources"
+    },
+    "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/VoiceTypist-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/VoiceTypist-entitlement.plist"
+    },
+    "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/VoiceTypist.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKey.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKeysController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/Key.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo+System.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/NSEventModifierFlags+HotKey.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/VoiceTypist.product/Objects.LinkFileList"
+    },
+    "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}
