@@ -1,11 +1,5 @@
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKey.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/HotKeysController.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/Key.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo+System.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/KeyCombo.swift.o
-/Users/lex/git/knowledge/macos/VoiceTypist/.build/arm64-apple-macosx/debug/HotKey.build/NSEventModifierFlags+HotKey.swift.o
+/Users/lex/git/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/AppDelegate.swift.o
+/Users/lex/git/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/HotkeyManager.swift.o
+/Users/lex/git/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/SpeechRecognitionManager.swift.o
+/Users/lex/git/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/TextInserter.swift.o
+/Users/lex/git/VoiceTypist/.build/arm64-apple-macosx/debug/App.build/main.swift.o

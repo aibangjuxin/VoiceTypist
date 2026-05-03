@@ -10,15 +10,11 @@ let package = Package(
             targets: ["App"]
         )
     ],
-    dependencies: [
-        .package(url: "https://github.com/soffes/HotKey", from: "0.2.1")
-    ],
+    dependencies: [],
     targets: [
         .executableTarget(
             name: "App",
-            dependencies: [
-                .product(name: "HotKey", package: "HotKey")
-            ],
+            dependencies: [],
             path: "Sources"
         )
     ]

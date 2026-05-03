@@ -13,7 +13,16 @@ class SpeechRecognitionManager: ObservableObject {
     private let audioEngine = AVAudioEngine()
     private let textInserter: TextInserter
 
-    @Published var isListening: Bool = false
+    @Published var isListening: Bool = false {
+        didSet {
+            // Notify observers when listening state changes
+            NotificationCenter.default.post(
+                name: NSNotification.Name("SpeechRecognitionStateChanged"),
+                object: nil,
+                userInfo: ["isListening": isListening]
+            )
+        }
+    }
     @Published var statusMessage: String = "Ready"
 
     init(textInserter: TextInserter) {

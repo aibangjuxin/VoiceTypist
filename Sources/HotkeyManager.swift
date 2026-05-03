@@ -1,37 +1,76 @@
 import AppKit
-import HotKey
+import Carbon
 import UserNotifications
 
-/// Manages global hotkey registration using HotKey library
-class HotkeyManager: @unchecked Sendable {
+/// Hotkey configuration
+struct HotkeyConfig: Codable, Equatable {
+    var keyCode: UInt16
+    var modifiers: UInt32
+    var displayName: String
+    
+    static let defaultConfig = HotkeyConfig(
+        keyCode: UInt16(kVK_RightCommand),
+        modifiers: 0, // No modifiers for single key press
+        displayName: "Right ⌘"
+    )
+    
+    static let userDefaultsKey = "VoiceTypistHotkeyConfig"
+}
 
-    private var hotKey: HotKey?
+/// Manages global hotkey registration with long-press detection
+@MainActor
+class HotkeyManager {
+    
     private weak var speechManager: SpeechRecognitionManager?
-    private var isListening: Bool = false
-    private let lock = NSLock()
-
-    init() {
-        // Default initializer for the @unchecked Sendable class
+    private var eventMonitor: Any?
+    private var keyPressTimer: Timer?
+    private var isKeyCurrentlyPressed = false
+    private var hasStartedListening = false
+    
+    private(set) var currentConfig: HotkeyConfig
+    var onConfigChanged: ((HotkeyConfig) -> Void)?
+    
+    nonisolated init() {
+        // Load saved config or use default
+        if let data = UserDefaults.standard.data(forKey: HotkeyConfig.userDefaultsKey),
+           let config = try? JSONDecoder().decode(HotkeyConfig.self, from: data) {
+            self.currentConfig = config
+        } else {
+            self.currentConfig = HotkeyConfig.defaultConfig
+        }
     }
-
+    
     convenience init(speechManager: SpeechRecognitionManager) {
         self.init()
         self.speechManager = speechManager
         setupHotKey()
         setupNotifications()
     }
-
+    
     private func setupHotKey() {
-        // Option + Z as the global hotkey
-        hotKey = HotKey(key: .z, modifiers: [.option])
-
-        hotKey?.keyDownHandler = { [weak self] in
-            self?.handleHotkeyPressed()
+        // Remove existing monitor
+        if let monitor = eventMonitor {
+            NSEvent.removeMonitor(monitor)
         }
-
-        print("✅ Global hotkey registered: ⌥ + Z")
+        
+        // Monitor for key down and key up events globally
+        eventMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.flagsChanged, .keyDown, .keyUp]) { [weak self] event in
+            Task { @MainActor in
+                self?.handleKeyEvent(event)
+            }
+        }
+        
+        // Also monitor local events (when app is focused)
+        NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown, .keyUp]) { [weak self] event in
+            Task { @MainActor in
+                self?.handleKeyEvent(event)
+            }
+            return event
+        }
+        
+        print("✅ Global hotkey registered: \(currentConfig.displayName)")
     }
-
+    
     private func setupNotifications() {
         // Request notification permission
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
@@ -42,48 +81,148 @@ class HotkeyManager: @unchecked Sendable {
             }
         }
     }
-
-    private func handleHotkeyPressed() {
-        lock.lock()
-        let currentlyListening = isListening
-        isListening = !currentlyListening
-        lock.unlock()
-
-        guard let speechManager = speechManager else { return }
-
-        Task { @MainActor in
-            if currentlyListening {
-                // Stop listening
-                speechManager.stopListening()
-                showNotification(title: "VoiceTypist", body: "Stopped listening")
-            } else {
-                // Start listening
-                await speechManager.startListening()
-                showNotification(title: "VoiceTypist", body: "Listening... speak now")
+    
+    private func handleKeyEvent(_ event: NSEvent) {
+        // Check if this is our configured key
+        let isTargetKey: Bool
+        
+        if event.type == .flagsChanged {
+            // For modifier keys (like Command)
+            isTargetKey = checkModifierKey(event)
+        } else {
+            // For regular keys
+            isTargetKey = (event.keyCode == currentConfig.keyCode &&
+                          UInt32(event.modifierFlags.rawValue) & currentConfig.modifiers == currentConfig.modifiers)
+        }
+        
+        if !isTargetKey {
+            return
+        }
+        
+        // Determine if key is pressed or released
+        let isPressed: Bool
+        if event.type == .flagsChanged {
+            isPressed = event.modifierFlags.contains(modifierFlagForKeyCode(currentConfig.keyCode))
+        } else {
+            isPressed = (event.type == .keyDown)
+        }
+        
+        if isPressed && !isKeyCurrentlyPressed {
+            // Key just pressed
+            handleKeyDown()
+        } else if !isPressed && isKeyCurrentlyPressed {
+            // Key just released
+            handleKeyUp()
+        }
+    }
+    
+    private func checkModifierKey(_ event: NSEvent) -> Bool {
+        // Check for right Command key specifically
+        if currentConfig.keyCode == UInt16(kVK_RightCommand) {
+            return event.modifierFlags.contains(.command)
+        }
+        
+        // Check for other modifier keys
+        let flag = modifierFlagForKeyCode(currentConfig.keyCode)
+        return event.modifierFlags.contains(flag)
+    }
+    
+    private func modifierFlagForKeyCode(_ keyCode: UInt16) -> NSEvent.ModifierFlags {
+        switch Int(keyCode) {
+        case kVK_RightCommand, kVK_Command:
+            return .command
+        case kVK_RightOption, kVK_Option:
+            return .option
+        case kVK_RightControl, kVK_Control:
+            return .control
+        case kVK_RightShift, kVK_Shift:
+            return .shift
+        default:
+            return []
+        }
+    }
+    
+    private func handleKeyDown() {
+        isKeyCurrentlyPressed = true
+        hasStartedListening = false
+        
+        // Start timer for long press (300ms threshold)
+        keyPressTimer?.invalidate()
+        keyPressTimer = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: false) { [weak self] _ in
+            Task { @MainActor in
+                self?.handleLongPress()
             }
         }
     }
-
+    
+    private func handleKeyUp() {
+        isKeyCurrentlyPressed = false
+        keyPressTimer?.invalidate()
+        keyPressTimer = nil
+        
+        // Stop listening when key is released
+        if hasStartedListening {
+            Task { @MainActor in
+                self.speechManager?.stopListening()
+                self.showNotification(title: "VoiceTypist", body: "Stopped listening")
+            }
+            hasStartedListening = false
+        }
+    }
+    
+    private func handleLongPress() {
+        guard isKeyCurrentlyPressed, !hasStartedListening else { return }
+        
+        hasStartedListening = true
+        
+        Task { @MainActor in
+            await self.speechManager?.startListening()
+            self.showNotification(title: "VoiceTypist", body: "Listening... speak now")
+        }
+    }
+    
+    func updateHotkey(_ config: HotkeyConfig) {
+        currentConfig = config
+        
+        // Save to UserDefaults
+        if let data = try? JSONEncoder().encode(config) {
+            UserDefaults.standard.set(data, forKey: HotkeyConfig.userDefaultsKey)
+        }
+        
+        // Re-setup hotkey
+        setupHotKey()
+        
+        // Notify delegate
+        onConfigChanged?(config)
+        
+        print("✅ Hotkey updated to: \(config.displayName)")
+    }
+    
     private func showNotification(title: String, body: String) {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
         content.sound = nil
-
+        
         let request = UNNotificationRequest(
             identifier: UUID().uuidString,
             content: content,
             trigger: nil
         )
-
+        
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
                 print("❌ Notification error: \(error)")
             }
         }
     }
-
-    deinit {
-        hotKey = nil
+    
+    func cleanup() {
+        if let monitor = eventMonitor {
+            NSEvent.removeMonitor(monitor)
+            eventMonitor = nil
+        }
+        keyPressTimer?.invalidate()
+        keyPressTimer = nil
     }
 }
