@@ -5,10 +5,35 @@ import AppKit
 
 @preconcurrency import AVFAudio
 
+/// Thread-safe actor for deduplicating transcription results across concurrent recognizers
+private actor RecentTextsActor {
+    private var recentTexts: [String] = []
+    private let maxRecent = 8
+
+    /// Returns true if text is new (not a substring of recent entries), then records it
+    func tryInsert(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return false }
+
+        // Check if this text or its prefix/suffix was recently inserted
+        let isDuplicate = recentTexts.contains { recent in
+            recent.contains(trimmed) || trimmed.contains(recent)
+        }
+        guard !isDuplicate else { return false }
+
+        recentTexts.append(trimmed)
+        if recentTexts.count > maxRecent {
+            recentTexts.removeFirst(recentTexts.count - maxRecent)
+        }
+        return true
+    }
+}
+
 @MainActor
 class SpeechRecognitionManager: ObservableObject {
 
     private var transcriber: SpeechTranscriber?
+    private var zhTranscriber: SpeechTranscriber?
     private var analyzer: SpeechAnalyzer?
     private var audioEngine: AVAudioEngine?
     private var inputContinuation: AsyncStream<AnalyzerInput>.Continuation?
@@ -31,6 +56,7 @@ class SpeechRecognitionManager: ObservableObject {
             return
         }
 
+        // Try to get locale from current system locale
         guard let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale.current) else {
             print("⚠️ 不支持当前语言: \(Locale.current.identifier)")
             if let fallback = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: "en_US")) {
@@ -43,8 +69,26 @@ class SpeechRecognitionManager: ObservableObject {
         transcriber = SpeechTranscriber(locale: locale, preset: .transcription)
         print("✅ SpeechTranscriber available for locale: \(locale.identifier)")
 
+        // Also create Chinese transcriber for bilingual support
+        if let zhLocale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: "zh_CN")) {
+            zhTranscriber = SpeechTranscriber(locale: zhLocale, preset: .transcription)
+            print("✅ Chinese SpeechTranscriber available for locale: \(zhLocale.identifier)")
+        } else {
+            print("⚠️ 不支持中文语音识别 (zh_CN)")
+        }
+
+        // Download models for both transcriber instances
+        var allTranscribers: [SpeechTranscriber] = []
+        if let t = transcriber { allTranscribers.append(t) }
+        if let zt = zhTranscriber { allTranscribers.append(zt) }
+
+        guard !allTranscribers.isEmpty else {
+            print("⚠️ 没有可用的语音识别器")
+            return
+        }
+
         do {
-            if let installationRequest = try await AssetInventory.assetInstallationRequest(supporting: [transcriber!]) {
+            if let installationRequest = try await AssetInventory.assetInstallationRequest(supporting: allTranscribers) {
                 print("📥 正在下载语音模型...")
                 try await installationRequest.downloadAndInstall()
                 print("✅ 语音模型下载完成")
@@ -90,7 +134,18 @@ class SpeechRecognitionManager: ObservableObject {
             return
         }
 
-        guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber]) else {
+        // Build transcriber list - transcriber/zhTranscriber are non-optional properties
+        var allTranscribers: [SpeechTranscriber] = []
+        allTranscribers.append(transcriber)
+        if let zt = zhTranscriber { allTranscribers.append(zt) }
+
+        guard !allTranscribers.isEmpty else {
+            print("❌ 没有可用的语音识别器")
+            statusMessage = "No speech recognizer available"
+            return
+        }
+
+        guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: allTranscribers) else {
             print("❌ 无法获取音频格式")
             statusMessage = "Audio format not available"
             return
@@ -108,14 +163,14 @@ class SpeechRecognitionManager: ObservableObject {
         // from @MainActor context, AVFAudio's internal checks can fail.
         let textInserterRef = textInserter
 
-        Task.detached { [weak self] in
+        Task.detached { [weak self, allTranscribers] in
             guard let self = self else { return }
 
             // All state accesses below happen on a nonisolated context
             // We capture only Sendable value types from the MainActor-isolated self
-            let localTranscriber = await MainActor.run { self.transcriber }
             let localFormat = await MainActor.run { self.audioFormat }
-            guard let transcriber = localTranscriber, let audioFormat = localFormat else { return }
+
+            guard !allTranscribers.isEmpty, let audioFormat = localFormat else { return }
 
             do {
                 let (inputSequence, continuation) = AsyncStream.makeStream(of: AnalyzerInput.self)
@@ -124,7 +179,7 @@ class SpeechRecognitionManager: ObservableObject {
                 let captureContinuation = continuation
                 let captureFormat = audioFormat
 
-                let analyzer = SpeechAnalyzer(modules: [transcriber])
+                let analyzer = SpeechAnalyzer(modules: allTranscribers)
                 let audioEngine = AVAudioEngine()
 
                 let inputNode = audioEngine.inputNode
@@ -170,20 +225,35 @@ class SpeechRecognitionManager: ObservableObject {
                 }
                 print("🎤 音频引擎已启动，开始录音...")
 
-                // Results task - runs detached but dispatches text insertion to main actor
-                Task.detached { [textInserterRef] in
-                    do {
-                        for try await result in transcriber.results {
-                            let text = String(result.text.characters)
-                            if !text.isEmpty {
-                                print("📝 Transcribed: \(text)")
-                                await MainActor.run {
-                                    textInserterRef.insertText(text)
+                // Results task - runs detached but dispaches text insertion to main actor
+                // Listen to results from ALL transcriber instances (bilingual support)
+                // Deduplication actor: thread-safe recent-text buffer to avoid repeated inserts
+                let recentTextsActor = RecentTextsActor()
+
+                Task.detached { [textInserterRef, allTranscribers] in
+                    // Create a task group to listen to all transcriber results concurrently
+                    await withTaskGroup(of: Void.self) { group in
+                        for transcriberInstance in allTranscribers {
+                            group.addTask {
+                                do {
+                                    for try await result in transcriberInstance.results {
+                                        let text = String(result.text.characters).trimmingCharacters(in: .whitespaces)
+                                        guard text.count >= 3 else { continue }
+
+                                        // Ask actor if this text is a duplicate
+                                        let isNew = await recentTextsActor.tryInsert(text)
+                                        guard isNew else { continue }
+
+                                        print("📝 Transcribed: \(text)")
+                                        await MainActor.run {
+                                            textInserterRef.insertText(text)
+                                        }
+                                    }
+                                } catch {
+                                    print("❌ Recognition error for transcriber: \(error)")
                                 }
                             }
                         }
-                    } catch {
-                        print("❌ Recognition error: \(error)")
                     }
                 }
 
@@ -252,6 +322,7 @@ class SpeechRecognitionManager: ObservableObject {
 
         analyzer = nil
         transcriber = nil
+        zhTranscriber = nil
         audioFormat = nil
 
         print("🛑 Stopped listening")
