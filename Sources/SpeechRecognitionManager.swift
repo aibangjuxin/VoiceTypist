@@ -3,75 +3,69 @@ import Speech
 import AVFoundation
 import AppKit
 
-/// Manages speech recognition using SFSpeechRecognizer for macOS
+@preconcurrency import AVFAudio
+
+@MainActor
 class SpeechRecognitionManager: ObservableObject {
 
-    private var recognizer: SFSpeechRecognizer?
-    private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
-    private var recognitionTask: SFSpeechRecognitionTask?
-    private let audioEngine = AVAudioEngine()
+    private var transcriber: SpeechTranscriber?
+    private var analyzer: SpeechAnalyzer?
+    private var audioEngine: AVAudioEngine?
+    private var inputContinuation: AsyncStream<AnalyzerInput>.Continuation?
+    private var audioFormat: AVAudioFormat?
     private let textInserter: TextInserter
 
-    @Published var isListening: Bool = false {
-        didSet {
-            // Notify observers when listening state changes
-            DispatchQueue.main.async {
-                NotificationCenter.default.post(
-                    name: NSNotification.Name("SpeechRecognitionStateChanged"),
-                    object: nil,
-                    userInfo: ["isListening": self.isListening]
-                )
-            }
-        }
-    }
+    @Published var isListening: Bool = false
     @Published var statusMessage: String = "Ready"
 
     init(textInserter: TextInserter) {
         self.textInserter = textInserter
-        // 延迟初始化 recognizer，等待权限授予
-        print("✅ SpeechRecognitionManager 初始化（recognizer 将在需要时创建）")
+        print("✅ SpeechRecognitionManager 初始化")
     }
 
-    private func setupRecognizer() {
-        // 检查权限状态
+    private func setupTranscriber() async {
         let authStatus = SFSpeechRecognizer.authorizationStatus()
         guard authStatus == .authorized else {
-            print("⚠️ 语音识别权限未授予，状态: \(authStatus.rawValue)")
+            print("⚠️ 语音识别权限未授权，状态: \(authStatus.rawValue)")
             statusMessage = "Speech recognition not authorized"
             return
         }
-        
-        // Create speech recognizer for current locale
-        let sr = SFSpeechRecognizer(locale: Locale.current)
-        
-        if let sr = sr, sr.isAvailable {
-            recognizer = sr
-            print("✅ SFSpeechRecognizer available for locale: \(Locale.current.identifier)")
-        } else {
-            // Try default locale
-            let defaultSR = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
-            if let defaultSR = defaultSR, defaultSR.isAvailable {
-                recognizer = defaultSR
-                print("⚠️ Using default locale en-US")
-            } else {
-                statusMessage = "Speech recognizer not available"
-                print("❌ SFSpeechRecognizer not available")
+
+        guard let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale.current) else {
+            print("⚠️ 不支持当前语言: \(Locale.current.identifier)")
+            if let fallback = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: "en_US")) {
+                print("📍 使用回退语言: en_US")
+                transcriber = SpeechTranscriber(locale: fallback, preset: .transcription)
             }
+            return
+        }
+
+        transcriber = SpeechTranscriber(locale: locale, preset: .transcription)
+        print("✅ SpeechTranscriber available for locale: \(locale.identifier)")
+
+        do {
+            if let installationRequest = try await AssetInventory.assetInstallationRequest(supporting: [transcriber!]) {
+                print("📥 正在下载语音模型...")
+                try await installationRequest.downloadAndInstall()
+                print("✅ 语音模型下载完成")
+            }
+        } catch {
+            print("⚠️ 语音模型下载失败: \(error)")
         }
     }
 
-    /// Start listening and transcribing audio from the microphone
-    @MainActor
+    /// Starts listening for speech input.
+    /// Uses Task.detached to run audio setup in a non-isolated context, avoiding
+    /// Swift concurrency isolation checks that crash AVFAudio's RealtimeMessenger
+    /// when the audio tap fires on the audio render thread.
     func startListening() async {
         guard !isListening else { return }
 
-        // 检查麦克风权限
         let micStatus = AVCaptureDevice.authorizationStatus(for: .audio)
         if micStatus != .authorized {
             print("❌ 麦克风权限未授予，状态: \(micStatus.rawValue)")
             statusMessage = "Microphone access required"
-            
-            // 如果权限未确定，请求权限
+
             if micStatus == .notDetermined {
                 print("🔍 请求麦克风权限...")
                 let granted = await AVCaptureDevice.requestAccess(for: .audio)
@@ -85,132 +79,152 @@ class SpeechRecognitionManager: ObservableObject {
             }
         }
 
-        // 如果 recognizer 还没有初始化，现在初始化它
-        if recognizer == nil {
-            print("🔧 首次使用，初始化 SFSpeechRecognizer...")
-            setupRecognizer()
+        if transcriber == nil {
+            print("🔧 首次使用，初始化 SpeechTranscriber...")
+            await setupTranscriber()
         }
-        
-        guard let recognizer = recognizer, recognizer.isAvailable else {
-            statusMessage = "Speech recognizer not available"
-            print("❌ SFSpeechRecognizer 不可用")
+
+        guard let transcriber = transcriber else {
+            statusMessage = "Speech transcriber not available"
+            print("❌ SpeechTranscriber 不可用")
             return
         }
 
-        // Cancel any existing task
-        recognitionTask?.cancel()
-        recognitionTask = nil
+        guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber]) else {
+            print("❌ 无法获取音频格式")
+            statusMessage = "Audio format not available"
+            return
+        }
+        audioFormat = format
+
+        print("🎙️ 音频格式: sampleRate=\(format.sampleRate), channels=\(format.channelCount)")
 
         isListening = true
         statusMessage = "Listening..."
 
-        do {
-            // Create recognition request for on-device recognition
-            let recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
-            self.recognitionRequest = recognitionRequest
+        // Run audio setup in a detached task to avoid Swift concurrency isolation
+        // checks that crash AVFAudio's RealtimeMessenger when the audio tap fires.
+        // The audio render thread is not @MainActor, but if installTap was called
+        // from @MainActor context, AVFAudio's internal checks can fail.
+        let textInserterRef = textInserter
 
-            // Configure for on-device recognition if available (macOS 26+)
-            if #available(macOS 26.0, *) {
-                recognitionRequest.requiresOnDeviceRecognition = true
-            }
+        Task.detached { [weak self] in
+            guard let self = self else { return }
 
-            recognitionRequest.shouldReportPartialResults = true
+            // All state accesses below happen on a nonisolated context
+            // We capture only Sendable value types from the MainActor-isolated self
+            let localTranscriber = await MainActor.run { self.transcriber }
+            let localFormat = await MainActor.run { self.audioFormat }
+            guard let transcriber = localTranscriber, let audioFormat = localFormat else { return }
 
-            // 重置音频引擎（如果之前有使用过）
-            if audioEngine.isRunning {
-                audioEngine.stop()
-                print("🔄 停止旧的音频引擎")
-            }
-            
-            // 移除旧的 tap（如果存在）
-            let inputNode = audioEngine.inputNode
-            if inputNode.numberOfInputs > 0 {
-                inputNode.removeTap(onBus: 0)
-                print("🔄 移除旧的 tap")
-            }
+            do {
+                let (inputSequence, continuation) = AsyncStream.makeStream(of: AnalyzerInput.self)
 
-            // Get recording format
-            let recordingFormat = inputNode.outputFormat(forBus: 0)
-            
-            print("🎙️ 音频格式: sampleRate=\(recordingFormat.sampleRate), channels=\(recordingFormat.channelCount)")
+                // Capture continuation in a way that's safe for multi-threaded access
+                let captureContinuation = continuation
+                let captureFormat = audioFormat
 
-            // Install tap on input node
-            inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
-                self?.recognitionRequest?.append(buffer)
-            }
-            
-            print("✅ Tap 已安装")
+                let analyzer = SpeechAnalyzer(modules: [transcriber])
+                let audioEngine = AVAudioEngine()
 
-            // Prepare and start the audio engine
-            audioEngine.prepare()
-            print("✅ 音频引擎已准备")
-            
-            try audioEngine.start()
-            print("🎤 音频引擎已启动，开始录音...")
+                let inputNode = audioEngine.inputNode
+                let recordingFormat = inputNode.outputFormat(forBus: 0)
 
-            // Start recognition
-            recognitionTask = recognizer.recognitionTask(with: recognitionRequest) { [weak self] result, error in
-                guard let self = self else { return }
-                
-                if let result = result {
-                    let text = result.bestTranscription.formattedString
-                    if !text.isEmpty {
-                        print("📝 Transcribed: \(text)")
+                let captureQueue = DispatchQueue(label: "com.voicetypist.audioCapture", qos: .userInitiated)
 
-                        // Only insert final results
-                        if result.isFinal {
-                            self.statusMessage = "Done: \(text.prefix(30))..."
-                            self.textInserter.insertText(text)
-                            self.stopListening()
+                // Nonisolated tap callback - only captures value types
+                inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
+                    captureQueue.async {
+                        if let pcmBuffer = Self.convertFormat(buffer: buffer, targetFormat: captureFormat) {
+                            let input = AnalyzerInput(buffer: pcmBuffer)
+                            captureContinuation.yield(input)
                         }
                     }
                 }
 
-                if let error = error {
-                    print("❌ Recognition error: \(error)")
-                    self.statusMessage = "Error: \(error.localizedDescription)"
-                    self.stopListening()
-                }
-            }
+                audioEngine.prepare()
+                try audioEngine.start()
+                print("🎤 音频引擎已启动，开始录音...")
 
-        } catch {
-            print("❌ Failed to start listening: \(error)")
-            print("   错误详情: \(error.localizedDescription)")
-            if let nsError = error as NSError? {
-                print("   Domain: \(nsError.domain), Code: \(nsError.code)")
-                if let failedCall = nsError.userInfo["failed call"] as? String {
-                    print("   Failed call: \(failedCall)")
+                // Results task - runs detached but dispatches text insertion to main actor
+                Task.detached { [textInserterRef] in
+                    do {
+                        for try await result in transcriber.results {
+                            let text = String(result.text.characters)
+                            if !text.isEmpty {
+                                print("📝 Transcribed: \(text)")
+                                await MainActor.run {
+                                    textInserterRef.insertText(text)
+                                }
+                            }
+                        }
+                    } catch {
+                        print("❌ Recognition error: \(error)")
+                    }
+                }
+
+                _ = try await analyzer.analyzeSequence(inputSequence)
+
+            } catch {
+                print("❌ Failed audio setup: \(error)")
+                await MainActor.run {
+                    self.isListening = false
+                    self.statusMessage = "Error: \(error.localizedDescription)"
                 }
             }
-            statusMessage = "Error: \(error.localizedDescription)"
-            isListening = false
-            
-            // 清理
-            audioEngine.inputNode.removeTap(onBus: 0)
         }
     }
 
-    /// Stop listening
+    private static nonisolated func convertFormat(buffer: AVAudioPCMBuffer, targetFormat: AVAudioFormat) -> AVAudioPCMBuffer? {
+        guard let converter = AVAudioConverter(from: buffer.format, to: targetFormat) else {
+            return nil
+        }
+
+        let frameCount = AVAudioFrameCount(Double(buffer.frameLength) * targetFormat.sampleRate / buffer.format.sampleRate)
+        guard let pcmBuffer = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: frameCount) else {
+            return nil
+        }
+
+        var error: NSError?
+        let inputBlock: AVAudioConverterInputBlock = { _, outStatus in
+            outStatus.pointee = .haveData
+            return buffer
+        }
+
+        converter.convert(to: pcmBuffer, error: &error, withInputFrom: inputBlock)
+        if error != nil {
+            return nil
+        }
+
+        pcmBuffer.frameLength = frameCount
+        return pcmBuffer
+    }
+
+    nonisolated func stopListening() {
+        Task { @MainActor [weak self] in
+            self?.performStopListening()
+        }
+    }
+
     @MainActor
-    func stopListening() {
+    private func performStopListening() {
         guard isListening else { return }
 
         isListening = false
         statusMessage = "Stopped"
 
-        // Stop audio engine
-        if audioEngine.isRunning {
+        if let audioEngine = audioEngine, audioEngine.isRunning {
             audioEngine.stop()
         }
-        audioEngine.inputNode.removeTap(onBus: 0)
+        audioEngine?.inputNode.removeTap(onBus: 0)
+        audioEngine = nil
 
-        // End recognition request
-        recognitionRequest?.endAudio()
-        recognitionRequest = nil
+        inputContinuation?.finish()
+        inputContinuation = nil
 
-        // Cancel task
-        recognitionTask?.cancel()
-        recognitionTask = nil
+        analyzer = nil
+        transcriber = nil
+        audioFormat = nil
 
         print("🛑 Stopped listening")
     }

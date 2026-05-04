@@ -2,6 +2,7 @@ import AppKit
 import Carbon
 
 /// Inserts text at the current cursor position using CGEvent keyboard events
+@MainActor
 class TextInserter {
 
     /// Insert text at the current cursor position

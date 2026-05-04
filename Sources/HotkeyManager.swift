@@ -21,7 +21,7 @@ struct HotkeyConfig: Codable, Equatable {
 @MainActor
 class HotkeyManager {
     
-    private weak var speechManager: SpeechRecognitionManager?
+    private nonisolated(unsafe) var speechManager: SpeechRecognitionManager?
     private var eventMonitor: Any?
     private var keyPressTimer: Timer?
     private var isKeyCurrentlyPressed = false
@@ -72,12 +72,19 @@ class HotkeyManager {
     }
     
     private func setupNotifications() {
-        // Request notification permission
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
-            if let error = error {
-                print("❌ Notification permission error: \(error)")
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            if settings.authorizationStatus == .notDetermined {
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
+                    if let error = error {
+                        print("❌ Notification permission error: \(error)")
+                    } else {
+                        print(granted ? "✅ Notifications enabled" : "⚠️ Notifications not enabled")
+                    }
+                }
+            } else if settings.authorizationStatus == .authorized {
+                print("✅ Notifications already authorized")
             } else {
-                print(granted ? "✅ Notifications enabled" : "⚠️ Notifications not enabled")
+                print("⚠️ Notifications not authorized, status: \(settings.authorizationStatus.rawValue)")
             }
         }
     }
@@ -91,11 +98,6 @@ class HotkeyManager {
         if event.type == .flagsChanged {
             // For modifier keys, check if the device-independent flags changed
             // and if any command/option key is involved
-            let hasModifier = event.modifierFlags.contains(.command) || 
-                            event.modifierFlags.contains(.option) ||
-                            event.modifierFlags.contains(.control) ||
-                            event.modifierFlags.contains(.shift)
-            
             // We can't reliably detect which specific modifier key from flagsChanged events
             // So we'll accept any command/option key press if that's what we're configured for
             if currentConfig.keyCode == UInt16(kVK_RightCommand) || currentConfig.keyCode == UInt16(kVK_Command) {
@@ -201,9 +203,9 @@ class HotkeyManager {
         
         hasStartedListening = true
         print("🎤 开始录音...")
-        
-        Task { @MainActor in
-            await self.speechManager?.startListening()
+
+        Task { @MainActor [speechManager] in
+            await speechManager?.startListening()
             self.showNotification(title: "VoiceTypist", body: "Listening... speak now")
         }
     }
