@@ -143,7 +143,31 @@ class SpeechRecognitionManager: ObservableObject {
                 }
 
                 audioEngine.prepare()
-                try audioEngine.start()
+                // Retry up to 2 times if device is busy (Error 35)
+                var lastError: Error?
+                for attempt in 0..<3 {
+                    do {
+                        try audioEngine.start()
+                        break
+                    } catch let error as NSError where error.domain == "com.apple.coreaudio.avfaudio" && error.code == 35 {
+                        lastError = error
+                        if attempt < 2 {
+                            print("⚠️ Audio device busy, retrying (attempt \(attempt + 2))...")
+                            try? await Task.sleep(nanoseconds: 500_000_000) // 500ms
+                        }
+                    } catch {
+                        lastError = error
+                        break
+                    }
+                }
+                if !audioEngine.isRunning {
+                    print("❌ Failed to start audio engine: \(lastError?.localizedDescription ?? "unknown")")
+                    await MainActor.run {
+                        self.isListening = false
+                        self.statusMessage = "Audio device busy"
+                    }
+                    return
+                }
                 print("🎤 音频引擎已启动，开始录音...")
 
                 // Results task - runs detached but dispatches text insertion to main actor
@@ -213,10 +237,14 @@ class SpeechRecognitionManager: ObservableObject {
         isListening = false
         statusMessage = "Stopped"
 
-        if let audioEngine = audioEngine, audioEngine.isRunning {
-            audioEngine.stop()
+        if let audioEngine = audioEngine {
+            if audioEngine.isRunning {
+                audioEngine.stop()
+            }
+            if audioEngine.inputNode.numberOfInputs > 0 {
+                audioEngine.inputNode.removeTap(onBus: 0)
+            }
         }
-        audioEngine?.inputNode.removeTap(onBus: 0)
         audioEngine = nil
 
         inputContinuation?.finish()
