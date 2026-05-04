@@ -10,13 +10,13 @@ A macOS menu bar app for voice-to-text transcription using **Right ⌘ (Command)
 
 ### 技术选型
 
-| 组件 | 技术 |
-|------|------|
+| 组件     | 技术                                                                        |
+| -------- | --------------------------------------------------------------------------- |
 | 语音识别 | `SpeechAnalyzer` + `SpeechTranscriber`（macOS 26 Tahoe 新 API，设备端推理） |
-| 音频采集 | `AVAudioEngine` + `AVAudioConverter`（格式转换至 SpeechAnalyzer 所需格式） |
-| 模型管理 | `AssetInventory.assetInstallationRequest`（按需下载语音模型） |
-| 全局热键 | `NSEvent.addGlobalMonitorForEvents` 监听 Right ⌘ 长按（300ms 阈值） |
-| 文字插入 | 剪贴板方式（`NSPasteboard` + `Cmd+V`，保留剪贴板内容） |
+| 音频采集 | `AVAudioEngine` + `AVAudioConverter`（格式转换至 SpeechAnalyzer 所需格式）  |
+| 模型管理 | `AssetInventory.assetInstallationRequest`（按需下载语音模型）               |
+| 全局热键 | `NSEvent.addGlobalMonitorForEvents` 监听 Right ⌘ 长按（300ms 阈值）         |
+| 文字插入 | 剪贴板方式（`NSPasteboard` + `Cmd+V`，保留剪贴板内容）                      |
 
 ### 核心流程
 
@@ -62,14 +62,14 @@ Task.detached { [weak self] in
 
 ### 当前状态
 
-| 功能 | 状态 |
-|------|------|
-| 英文语音识别 | ✅ 已通（en_US 模型自动下载） |
+| 功能         | 状态                                                                      |
+| ------------ | ------------------------------------------------------------------------- |
+| 英文语音识别 | ✅ 已通（en_US 模型自动下载）                                              |
 | 中文语音识别 | ⚠️ 未验证（`SpeechTranscriber.supportedLocale` 对 `zh_CN` 返回结果待确认） |
-| 状态栏图标 | ✅ 正常 |
-| 热键监听 | ✅ 正常 |
-| 文字插入 | ✅ 正常 |
-| 权限检查 | ✅ 正常 |
+| 状态栏图标   | ✅ 正常                                                                    |
+| 热键监听     | ✅ 正常                                                                    |
+| 文字插入     | ✅ 正常                                                                    |
+| 权限检查     | ✅ 正常                                                                    |
 
 ---
 
@@ -214,3 +214,57 @@ https://developer.apple.com/documentation/speech/speechanalyzer
 构建成功，app 启动没有崩溃。
 原 API： SFSpeechRecognizer + AVAudioEngine  
 新 API： SpeechTranscriber + SpeechAnalyzer
+
+
+
+# model
+# model
+     I have all the information I need. Let me summarize:
+
+    Model Storage Location: /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Speech_AutomaticSpeechRecognition/purpose_auto/
+
+    English Model (en):
+    - Asset ID: a307ce668c96c8a6a31df131247c29c9c8d9654f (unencrypted, readable)
+    - Asset Specifier: com.apple.speech.asr.transcription.en
+    - Version: 3100.4000.29
+
+
+    - Model ID: en-ondeviceiOS-gasr-1.1.0.3-20250725-8rcgrasrs2
+    - Size: 139MB
+    - Components: encoder.mlmodelc, decoder.bnns.mlmodelc, VAD.mlmodelc, nnlm.bnns.mlmodelc, dynamic-decoder-1st-pass, streaming-encoder, non-streaming-encoder, TP (tree phonemap?)
+
+    Mandarin Model (cmn):
+    - Asset ID: 88f5baf3f04b4241b37
+    - Stored in: Encrypted cryptex DMG (UC_SPEECH_ASR_TRANSCRIPTION_CMN_GENERIC_H16G_Cryptex.dmg)
+    - Asset Specifier: com.apple.speech.asr.transcription.cmn
+
+    Cantonese Model (yue):
+    - Asset ID: 324697409b1f1c1e1da6d279eb19e854b664edbf
+    - Similar encrypted structure
+
+    There's also a language identification model (com.apple.speech.asr.language.identification) with its own components for espresso detection and speaker diarization. The models are managed through Apple's AssetInventory framework and downloaded to a system-wide location that requires root access, with the English model specifically stored in an unprotected directory.
+
+    The full package comes to about 1GB across all available languages. I should check if SpeechTranscriber.supportedLocale is returning nil for Chinese locales since the user mentioned Chinese recognition isn't working, and looking at the fallback logic in SpeechRecognitionManager.swift, when the current locale doesn't have a matching locale, it attempts to fall back to en_US instead of trying zh_CN directly.
+    找到了。总结一下：
+
+    模型存储位置：
+
+    /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Speech_AutomaticSpeechRecognition/purpose_auto/
+
+
+    英文模型（en） — 你的 app 现在在用的：
+    - Asset ID: a307ce668c96c8a6a31df131247c29c9c8d9654f
+    - Asset Specifier: com.apple.speech.asr.transcription.en
+    - 版本: 3100.4000.29
+    - 模型ID: en-ondeviceiOS-gasr-1.1.0.3-20250725-8rcgrasrs2
+    - 大小: 139MB
+    - 组件: encoder.mlmodelc, decoder.bnns.mlmodelc, VAD.mlmodelc, nnlm.bnns.mlmodelc, dynamic-decoder-1st-pass, streaming-encoder, non-streaming-encoder 等
+    - 状态: 已下载，文件明文可读
+
+    中文模型（cmn — 普通话） — 存在但未下载：
+    - Asset ID: 88f5baf3f04b4241b397f24c9e3914d9e9f9baac
+    - Asset Specifier: com.apple.speech.asr.transcription.cmn
+    - 存储方式: 加密的 Cryptex DMG（UC_SPEECH_ASR_TRANSCRIPTION_CMN_GENERIC_H16G_Cryptex.dmg），需要解密后挂载使用
+    - 状态: 文件存在但未解密
+
+    关于中文不工作：你的代码 fallback 到 en_US 是因为 SpeechTranscriber.supportedLocale(equivalentTo: Locale.current) 对中文 locale 返回了 nil。这可能是因为普通话模型虽然存在于系统中，但需要用户主动触发下载（通过 AssetInventory.assetInstallationRequest）。
