@@ -1,6 +1,79 @@
 # VoiceTypist
 
+> **v1.0 里程碑** — 英文语音识别流程已通，macOS 26 Tahoe SpeechAnalyzer API 集成成功。
+
 A macOS menu bar app for voice-to-text transcription using **Right ⌘ (Command)** long-press global hotkey.
+
+---
+
+## 实现总结
+
+### 技术选型
+
+| 组件 | 技术 |
+|------|------|
+| 语音识别 | `SpeechAnalyzer` + `SpeechTranscriber`（macOS 26 Tahoe 新 API，设备端推理） |
+| 音频采集 | `AVAudioEngine` + `AVAudioConverter`（格式转换至 SpeechAnalyzer 所需格式） |
+| 模型管理 | `AssetInventory.assetInstallationRequest`（按需下载语音模型） |
+| 全局热键 | `NSEvent.addGlobalMonitorForEvents` 监听 Right ⌘ 长按（300ms 阈值） |
+| 文字插入 | 剪贴板方式（`NSPasteboard` + `Cmd+V`，保留剪贴板内容） |
+
+### 核心流程
+
+1. **热键触发** → `HotkeyManager` 检测 Right ⌘ 长按 300ms
+2. **音频采集** → `AVAudioEngine.inputNode.installTap` 采集麦克风音频
+3. **格式转换** → `AVAudioConverter` 将输入转为 `sampleRate=16000, channels=1` 的 PCM
+4. **实时转录** → `SpeechAnalyzer.analyzeSequence` 消费 `AsyncStream<AnalyzerInput>`
+5. **结果插入** → `SpeechTranscriber.results` 输出文字，通过 `MainActor.run` 回调主线程，调用 `TextInserter.insertText` 插入
+
+```
+AVAudioEngine (tap)
+  → AVAudioConverter (format)
+    → AnalyzerInput (AsyncStream)
+      → SpeechAnalyzer.analyzeSequence
+        → SpeechTranscriber.results
+          → TextInserter.insertText (MainActor)
+```
+
+### 遇到的问题与修复
+
+#### 1. Swift 并发崩溃（System trap at `swift_task_checkIsolatedSwift`）
+**原因**：`SpeechRecognitionManager` 是 `@MainActor` 类，在主线程调用 `AVAudioEngine.inputNode.installTap`。AVFAudio 的 `RealtimeMessenger` 在音频渲染线程触发回调时，`swift_task_checkIsolatedSwift` 检测到线程不属于 `@MainActor`，导致系统 trap。
+
+**修复**：音频设置完全在 `Task.detached` 中执行，脱离 `@MainActor` 隔离上下文：
+```swift
+Task.detached { [weak self] in
+    let localTranscriber = await MainActor.run { self.transcriber }
+    let localFormat = await MainActor.run { self.audioFormat }
+    // 音频操作全部在 detached 上下文中
+    inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { ... }
+    try audioEngine.start()
+}
+```
+
+#### 2. 音频设备忙（Error 35 = `kAudioHardwareNotPoweredError`）
+**原因**：前一次运行的音频引擎未完全释放，导致后续启动时设备被占用。
+
+**修复**：在 `audioEngine.start()` 外层增加重试逻辑（最多 3 次，间隔 500ms），仍失败则提示 "Audio device busy"。
+
+#### 3. 编译 Warning
+- `HotkeyManager.swift:101`：未使用的 `hasModifier` 变量已删除
+- `SpeechRecognitionManager.swift:150`：`[weak self]` 改为 `[textInserterRef]`，只捕获实际需要的值
+
+### 当前状态
+
+| 功能 | 状态 |
+|------|------|
+| 英文语音识别 | ✅ 已通（en_US 模型自动下载） |
+| 中文语音识别 | ⚠️ 未验证（`SpeechTranscriber.supportedLocale` 对 `zh_CN` 返回结果待确认） |
+| 状态栏图标 | ✅ 正常 |
+| 热键监听 | ✅ 正常 |
+| 文字插入 | ✅ 正常 |
+| 权限检查 | ✅ 正常 |
+
+---
+
+
 
 ## Features
 

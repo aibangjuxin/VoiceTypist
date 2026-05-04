@@ -53,6 +53,13 @@ service-account.json
 .kilo/
 .qwen/
 
+# Build artifacts
+.build/
+DerivedData/
+
+# macOS build output
+VoiceTypist.app/
+
 # Maven wrapper
 java-code/.mvn/
 
