@@ -94,3 +94,9 @@ Your preference is saved automatically.
 ## Note on macOS 26 SpeechAnalyzer API
 
 While macOS 26 Tahoe introduces the new `SpeechAnalyzer` and `SpeechTranscriber` APIs, the implementation currently uses the established `SFSpeechRecognizer` API for maximum compatibility. The `SpeechAnalyzer` API requires specific AsyncSequence integration that has compatibility considerations.
+
+
+killall VoiceTypist 2>/dev/null; rm -rf VoiceTypist.app && mkdir -p VoiceTypist.app/Contents/{MacOS,Resources} && cp .build/debug/VoiceTypist VoiceTypist.app/Contents/MacOS/ && cp Resources/Info.plist VoiceTypist.app/Contents/ && echo -n "APPL????" > VoiceTypist.app/Contents/PkgInfo && chmod +x VoiceTypist.app/Contents/MacOS/VoiceTypist && echo "✅ 应用包已更新 - 请测试"
+
+
+AVAudioSession 在 macOS 上不可用！这是 iOS 的 API。在 macOS 上我们不需要配置音频会话。让我移除这部分代码，并检查是否有其他问题

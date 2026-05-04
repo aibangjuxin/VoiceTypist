@@ -28,6 +28,12 @@
     <string>VoiceTypist needs microphone access to transcribe your speech into text.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
     <string>VoiceTypist uses speech recognition to convert your voice into text.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>VoiceTypist needs to control other applications to insert transcribed text at the cursor position.</string>
+    <key>NSSystemAdministrationUsageDescription</key>
+    <string>VoiceTypist needs system administration access to monitor global keyboard events for the hotkey functionality.</string>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>VoiceTypist needs accessibility access to monitor global keyboard events and insert text into other applications.</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
 </dict>

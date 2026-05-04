@@ -83,12 +83,28 @@ class HotkeyManager {
     }
     
     private func handleKeyEvent(_ event: NSEvent) {
-        // Check if this is our configured key
+        // For modifier keys, we need to check the actual key code from the event
+        // because NSEvent.ModifierFlags doesn't distinguish between left and right
+        
         let isTargetKey: Bool
         
         if event.type == .flagsChanged {
-            // For modifier keys (like Command)
-            isTargetKey = checkModifierKey(event)
+            // For modifier keys, check if the device-independent flags changed
+            // and if any command/option key is involved
+            let hasModifier = event.modifierFlags.contains(.command) || 
+                            event.modifierFlags.contains(.option) ||
+                            event.modifierFlags.contains(.control) ||
+                            event.modifierFlags.contains(.shift)
+            
+            // We can't reliably detect which specific modifier key from flagsChanged events
+            // So we'll accept any command/option key press if that's what we're configured for
+            if currentConfig.keyCode == UInt16(kVK_RightCommand) || currentConfig.keyCode == UInt16(kVK_Command) {
+                isTargetKey = event.modifierFlags.contains(.command)
+            } else if currentConfig.keyCode == UInt16(kVK_RightOption) || currentConfig.keyCode == UInt16(kVK_Option) {
+                isTargetKey = event.modifierFlags.contains(.option)
+            } else {
+                isTargetKey = false
+            }
         } else {
             // For regular keys
             isTargetKey = (event.keyCode == currentConfig.keyCode &&
@@ -109,9 +125,11 @@ class HotkeyManager {
         
         if isPressed && !isKeyCurrentlyPressed {
             // Key just pressed
+            print("🔵 检测到按键按下")
             handleKeyDown()
         } else if !isPressed && isKeyCurrentlyPressed {
             // Key just released
+            print("🔴 检测到按键释放")
             handleKeyUp()
         }
     }
@@ -143,6 +161,7 @@ class HotkeyManager {
     }
     
     private func handleKeyDown() {
+        print("⬇️ handleKeyDown 被调用")
         isKeyCurrentlyPressed = true
         hasStartedListening = false
         
@@ -153,9 +172,11 @@ class HotkeyManager {
                 self?.handleLongPress()
             }
         }
+        print("⏱️ 长按计时器已启动 (300ms)")
     }
     
     private func handleKeyUp() {
+        print("⬆️ handleKeyUp 被调用")
         isKeyCurrentlyPressed = false
         keyPressTimer?.invalidate()
         keyPressTimer = nil
@@ -163,6 +184,7 @@ class HotkeyManager {
         // Stop listening when key is released
         if hasStartedListening {
             Task { @MainActor in
+                print("🛑 停止录音")
                 self.speechManager?.stopListening()
                 self.showNotification(title: "VoiceTypist", body: "Stopped listening")
             }
@@ -171,9 +193,14 @@ class HotkeyManager {
     }
     
     private func handleLongPress() {
-        guard isKeyCurrentlyPressed, !hasStartedListening else { return }
+        print("🎯 handleLongPress 被调用")
+        guard isKeyCurrentlyPressed, !hasStartedListening else {
+            print("⚠️ 条件不满足: isKeyCurrentlyPressed=\(isKeyCurrentlyPressed), hasStartedListening=\(hasStartedListening)")
+            return
+        }
         
         hasStartedListening = true
+        print("🎤 开始录音...")
         
         Task { @MainActor in
             await self.speechManager?.startListening()
